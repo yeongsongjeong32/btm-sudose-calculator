@@ -36,7 +36,7 @@ export default function Home() {
   const reset = () => { setUsage(initial); setBillTotal(''); setBuildingUsage(''); };
 
   return <main className="shell">
-    <header className="topbar"><div className="brand"><span className="brand-icon">滴</span><span>BTM <b>WATER</b></span></div><span className="top-tag">BUILDING MANAGER</span></header>
+    <header className="topbar"><div className="brand"><span className="brand-icon">滴</span><span>BTM <b>WATER</b></span></div><span className="top-tag">BUILDING MANAGER · v1.4</span></header>
     <section className="intro"><div className="eyebrow"><span className="dot"/> BUILDING UTILITIES <span className="slash">/</span> 수도요금 정산</div><h1>층별 수도요금<br/><em>한눈에 계산하기.</em></h1><p>총 고지금액과 건물 사용량으로 톤당 단가를 계산하고<br className="mobile-break"/> 각 층 사용량에 따라 분배합니다.</p><div className="intro-actions"><div className="period"><span className="calendar">▦</span><span>정산 기준 월</span><input aria-label="정산 월" type="month" defaultValue="2026-11" /></div><button type="button" className="print-button" onClick={() => window.print()}><span>▤</span> 화면 PDF 인쇄</button></div></section>
     <section className="summary"><div className="summary-copy"><span className="label">건물 전체 수도요금</span><strong>{money(result.sharedBill)}</strong><span className="caption">2026년 11월 고지서 기준</span></div><div className="summary-rate"><span className="label">1톤당 분담 단가</span><strong>{result.totalUsage ? <>{result.unit.toLocaleString('ko-KR',{maximumFractionDigits:2})}<small>원</small></> : '—'}</strong><span className="caption">총 사용량 {result.totalUsage.toLocaleString()} 톤 기준</span></div><div className="watermark">◉</div></section>
     <div className="content-grid">
